@@ -1,0 +1,21 @@
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ROOT_CA_DIR = PROJECT_ROOT / "rootCA"
+INTERMEDIATE_CA_DIR = PROJECT_ROOT / "intermediateCA"
+LEAF_DIR = PROJECT_ROOT / "leaf"
+FLASK_DIR = PROJECT_ROOT / "flask"
+FLASK_DATA_DIR = FLASK_DIR / "data"
+FLASK_UPLOAD_DIR = FLASK_DIR / "uploads"
+ROOT_CONFIG = ROOT_CA_DIR / "openssl_root.cnf"
+INTERMEDIATE_CONFIG = INTERMEDIATE_CA_DIR / "openssl_intermediate.cnf"
+ROOT_KEY = ROOT_CA_DIR / "private" / "root.key.pem"
+ROOT_CERT = ROOT_CA_DIR / "certs" / "root.cert.pem"
+ROOT_CHAIN = ROOT_CA_DIR / "certs" / "chain.pem"
+ROOT_CRL = ROOT_CA_DIR / "crl" / "root.crl.pem"
+INTERMEDIATE_KEY = INTERMEDIATE_CA_DIR / "private" / "intermediate.key.pem"
+INTERMEDIATE_CSR = INTERMEDIATE_CA_DIR / "csr" / "intermediate.csr.pem"
+INTERMEDIATE_CERT = INTERMEDIATE_CA_DIR / "certs" / "intermediate.cert.pem"
+INTERMEDIATE_CHAIN = INTERMEDIATE_CA_DIR / "certs" / "ca-chain.cert.pem"
+INTERMEDIATE_CRL = INTERMEDIATE_CA_DIR / "crl" / "intermediate.crl.pem"
+DB_PATH = FLASK_DATA_DIR / "pki.db"

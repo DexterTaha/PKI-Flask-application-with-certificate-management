@@ -1,0 +1,93 @@
+{% extends 'base.html' %} {% block content %}
+<div class="panel p-4">
+  <div
+    class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+  >
+    <div>
+      <h2 class="mb-1">Certificate Inventory</h2>
+      <p class="text-body-secondary mb-0">
+        Download certs, keys, and CSRs, or revoke leaf certificates from the
+        intermediate CA database.
+      </p>
+    </div>
+    <a class="btn btn-outline-light" href="{{ url_for('pki.csr_page') }}"
+      >New CSR</a
+    >
+  </div>
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Label</th>
+          <th>Category</th>
+          <th>CN</th>
+          <th>Serial</th>
+          <th>Status</th>
+          <th>Downloads</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+        <tr>
+          <td>{{ record.id }}</td>
+          <td>{{ record.label }}</td>
+          <td>{{ record.category }}</td>
+          <td>{{ record.cn }}</td>
+          <td class="text-break">{{ record.serial or 'n/a' }}</td>
+          <td>
+            <span
+              class="badge {{ 'text-bg-danger' if record.revoked else 'text-bg-success' }}"
+            >
+              {{ 'Revoked' if record.revoked else 'Valid' }}
+            </span>
+          </td>
+          <td class="d-flex gap-2 flex-wrap">
+            <a
+              class="btn btn-sm btn-outline-info"
+              href="{{ url_for('pki.download_file', relative_path=record.certificate_path) }}"
+              >Cert</a
+            >
+            {% if record.key_path %}
+            <a
+              class="btn btn-sm btn-outline-secondary"
+              href="{{ url_for('pki.download_file', relative_path=record.key_path) }}"
+              >Key</a
+            >
+            {% endif %} {% if record.csr_path %}
+            <a
+              class="btn btn-sm btn-outline-secondary"
+              href="{{ url_for('pki.download_file', relative_path=record.csr_path) }}"
+              >CSR</a
+            >
+            {% endif %}
+          </td>
+          <td>
+            {% if record.category == 'leaf' and not record.revoked %}
+            <form
+              method="post"
+              action="{{ url_for('pki.revoke_page', record_id=record.id) }}"
+              onsubmit="return confirm('Revoke this certificate?');"
+            >
+              <button class="btn btn-sm btn-outline-danger" type="submit">
+                Revoke
+              </button>
+            </form>
+            {% else %}
+            <span class="text-body-secondary small">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-body-secondary">
+            No certificate records yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

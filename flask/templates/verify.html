@@ -1,0 +1,54 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="panel p-4 p-lg-5 mb-4">
+      <h2 class="mb-3">Verify Certificate Chain</h2>
+      <p class="text-body-secondary">
+        Upload a certificate file. The app verifies it against the current chain
+        bundle and the intermediate CRL when available.
+      </p>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Certificate File</label>
+          <input
+            class="form-control"
+            type="file"
+            name="certificate_file"
+            accept=".pem,.crt,.cer"
+            required
+          />
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Optional Chain File</label>
+          <input
+            class="form-control"
+            type="file"
+            name="chain_file"
+            accept=".pem,.crt,.cer"
+          />
+        </div>
+        <button class="btn btn-info" type="submit">Verify</button>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="panel p-4">
+      <h4 class="mb-3">Verification Result</h4>
+      <div class="result-box {{ 'result-ok' if result.ok else 'result-fail' }}">
+        <div>
+          <strong>Status:</strong> {{ 'OK' if result.ok else 'FAILED' }}
+        </div>
+        <div class="text-break">
+          <strong>Command:</strong> {{ result.command }}
+        </div>
+        {% if result.stdout %}
+        <pre class="mb-0 mt-3">{{ result.stdout }}</pre>
+        {% endif %} {% if result.stderr %}
+        <pre class="mb-0 mt-3 text-warning">{{ result.stderr }}</pre>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

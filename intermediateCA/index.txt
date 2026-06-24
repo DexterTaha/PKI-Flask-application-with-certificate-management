@@ -1,0 +1,2 @@
+V	270624032907Z		1000	unknown	/C=US/ST=Lab/L=PKI Lab/O=PKI/OU=Leaf/CN=server.example.local
+R	270624032915Z	260624032915Z	1001	unknown	/C=US/ST=Lab/L=PKI Lab/O=PKI/OU=Leaf/CN=client.example.local

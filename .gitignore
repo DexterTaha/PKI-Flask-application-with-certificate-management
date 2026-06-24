@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+.webassets-cache
+
+# Uploads and data
+flask/uploads/*
+!flask/uploads/.gitkeep
+flask/data/*
+!flask/data/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# Certificates and keys (if you want to keep these, remove these lines)
+# *.pem
+# *.crt
+# *.key

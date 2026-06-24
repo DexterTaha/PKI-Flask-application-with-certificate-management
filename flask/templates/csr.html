@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="panel p-4 p-lg-5">
+      <h2 class="mb-3">Generate and Sign CSR</h2>
+      <p class="text-body-secondary">
+        Create a leaf certificate by providing a Common Name and selecting
+        server or client usage.
+      </p>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Common Name</label>
+          <input
+            class="form-control"
+            type="text"
+            name="common_name"
+            placeholder="example.local"
+            required
+          />
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Certificate Type</label>
+          <select class="form-select" name="cert_type">
+            <option value="server">Server</option>
+            <option value="client">Client</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          Generate Certificate
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

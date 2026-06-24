@@ -1,0 +1,154 @@
+{% extends 'base.html' %} {% block content %}
+<div class="hero panel p-4 p-lg-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <p class="text-uppercase small text-info-emphasis mb-2">
+        Three-level PKI
+      </p>
+      <h1 class="display-6 fw-bold mb-3">
+        Operate root, intermediate, and leaf certificates from one place.
+      </h1>
+      <p class="lead text-body-secondary mb-0">
+        Generate CA material, issue certificates, revoke compromised leafs,
+        refresh CRLs, and verify chains with OpenSSL-backed actions.
+      </p>
+    </div>
+    <div class="col-lg-4">
+      <div class="status-card">
+        <div class="d-flex justify-content-between">
+          <span>Root CA</span
+          ><strong>{{ 'Ready' if status.root_ready else 'Missing' }}</strong>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>Intermediate CA</span
+          ><strong
+            >{{ 'Ready' if status.intermediate_ready else 'Missing' }}</strong
+          >
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>Leaf certs</span><strong>{{ status.leaf_count or 0 }}</strong>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>Revoked</span><strong>{{ status.revoked_count or 0 }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="panel h-100 p-4">
+      <h5 class="mb-3">Root CA</h5>
+      <form method="post" action="{{ url_for('pki.root_generate') }}">
+        <p class="text-body-secondary small">
+          Creates a 4096-bit RSA root certificate and private key.
+        </p>
+        <button class="btn btn-primary w-100" type="submit">
+          Generate Root CA
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="panel h-100 p-4">
+      <h5 class="mb-3">Intermediate CA</h5>
+      <form method="post" action="{{ url_for('pki.intermediate_generate') }}">
+        <p class="text-body-secondary small">
+          Generates the intermediate key, CSR, and signed certificate chain.
+        </p>
+        <button class="btn btn-warning w-100" type="submit">
+          Generate Intermediate CA
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="panel h-100 p-4">
+      <h5 class="mb-3">CRL</h5>
+      <form method="post" action="{{ url_for('pki.crl_generate') }}">
+        <p class="text-body-secondary small">
+          Rebuild the intermediate CA CRL after revocations.
+        </p>
+        <button class="btn btn-outline-info w-100" type="submit">
+          Generate CRL
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="panel p-4 mb-4">
+  <div
+    class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+  >
+    <div>
+      <h4 class="mb-1">Recent Certificates</h4>
+      <p class="text-body-secondary mb-0">
+        Generated records stored in SQLite and backed by the OpenSSL CA
+        database.
+      </p>
+    </div>
+    <a
+      class="btn btn-outline-light"
+      href="{{ url_for('pki.certificates_page') }}"
+      >View all</a
+    >
+  </div>
+  <div class="table-responsive">
+    <table class="table table-dark table-borderless align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Label</th>
+          <th>Type</th>
+          <th>CN</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records[:5] %}
+        <tr>
+          <td>{{ record.label }}</td>
+          <td>{{ record.category }}</td>
+          <td>{{ record.cn }}</td>
+          <td>
+            <span
+              class="badge {{ 'text-bg-danger' if record.revoked else 'text-bg-success' }}"
+            >
+              {{ 'Revoked' if record.revoked else 'Valid' }}
+            </span>
+          </td>
+          <td class="d-flex gap-2 flex-wrap">
+            <a
+              class="btn btn-sm btn-outline-info"
+              href="{{ url_for('pki.download_file', relative_path=record.certificate_path) }}"
+              >Cert</a
+            >
+            {% if record.key_path %}
+            <a
+              class="btn btn-sm btn-outline-secondary"
+              href="{{ url_for('pki.download_file', relative_path=record.key_path) }}"
+              >Key</a
+            >
+            {% endif %} {% if record.csr_path %}
+            <a
+              class="btn btn-sm btn-outline-secondary"
+              href="{{ url_for('pki.download_file', relative_path=record.csr_path) }}"
+              >CSR</a
+            >
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-body-secondary">
+            No certificates have been created yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

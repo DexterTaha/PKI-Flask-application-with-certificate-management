@@ -1,0 +1,89 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir = rootCA
+certs = $dir/certs
+crl_dir = $dir/crl
+database = $dir/index.txt
+new_certs_dir = $dir/newcerts
+certificate = $dir/certs/root.cert.pem
+private_key = $dir/private/root.key.pem
+serial = $dir/serial
+crlnumber = $dir/crlnumber
+crl = $dir/crl/root.crl.pem
+default_md = sha256
+default_days = 3650
+default_crl_days = 30
+preserve = no
+policy = policy_loose
+unique_subject = no
+copy_extensions = copy
+x509_extensions = v3_ca
+name_opt = ca_default
+cert_opt = ca_default
+
+[ policy_loose ]
+countryName = optional
+stateOrProvinceName = optional
+localityName = optional
+organizationName = optional
+organizationalUnitName = optional
+commonName = supplied
+emailAddress = optional
+
+[ req ]
+default_bits = 4096
+prompt = no
+default_md = sha256
+distinguished_name = req_distinguished_name
+x509_extensions = v3_ca
+
+[ req_distinguished_name ]
+C = US
+ST = Lab
+L = PKI Lab
+O = PKI
+OU = Root CA
+CN = PKI Root CA
+
+[ v3_ca ]
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints = critical,CA:true,pathlen:1
+keyUsage = critical,keyCertSign,cRLSign
+crlDistributionPoints = URI:http://127.0.0.1:5000/crl/root.crl.pem
+
+[ v3_intermediate_ca ]
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+basicConstraints = critical,CA:true,pathlen:0
+keyUsage = critical,keyCertSign,cRLSign
+crlDistributionPoints = URI:http://127.0.0.1:5000/crl/intermediate.crl.pem
+
+[ server_cert ]
+basicConstraints = critical,CA:false
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+crlDistributionPoints = URI:http://127.0.0.1:5000/crl/intermediate.crl.pem
+authorityInfoAccess = caIssuers;URI:http://127.0.0.1:5000/certs/intermediate.cert.pem
+
+[ client_cert ]
+basicConstraints = critical,CA:false
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = clientAuth
+crlDistributionPoints = URI:http://127.0.0.1:5000/crl/intermediate.crl.pem
+authorityInfoAccess = caIssuers;URI:http://127.0.0.1:5000/certs/intermediate.cert.pem
+
+[ usr_cert ]
+basicConstraints = critical,CA:false
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = clientAuth
+crlDistributionPoints = URI:http://127.0.0.1:5000/crl/intermediate.crl.pem
+authorityInfoAccess = caIssuers;URI:http://127.0.0.1:5000/certs/intermediate.cert.pem
