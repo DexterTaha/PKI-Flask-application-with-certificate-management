@@ -138,33 +138,79 @@ openssl verify -CAfile intermediateCA\certs\ca-chain.cert.pem -crl_check -CRLfil
 
 ## Web Interface
 
-The Flask UI provides:
+The Flask web application provides an intuitive interface for managing the entire PKI lifecycle:
 
-- Dashboard for PKI status
-- Root CA generation
-- Intermediate CA generation
-- CSR generation and signing
-- Certificate inventory and downloads
-- Certificate revocation
-- CRL generation
-- Chain verification page at `/verify`
+- **Dashboard**: Real-time PKI status and system overview
+- **Root CA Management**: Generate and view the self-signed root certificate
+- **Intermediate CA Management**: Create and sign the intermediate certificate authority
+- **CSR Processing**: Generate certificate signing requests and manage their status
+- **Certificate Inventory**: Browse, download, and inspect all issued certificates
+- **Certificate Revocation**: Revoke certificates and manage revocation lists
+- **CRL Management**: Generate and distribute certificate revocation lists
+- **Chain Verification**: Validate certificate chains and verify signatures
 
-## Screenshots
+### Dashboard
 
-Add screenshots here after running the UI:
+![Dashboard UI](Screenshots/DASHBOARD%20UI.png)
 
-- Dashboard screenshot placeholder
-- CSR form screenshot placeholder
-- Certificate inventory screenshot placeholder
-- Verification result screenshot placeholder
+### System Information
+
+![OpenSSL Version](Screenshots/OPENSSL%20VERSION.png)
+
+### Root CA Certificate
+
+![Root CA](Screenshots/ROOT%20CA.png)
+
+### Root CA Certificate Details
+
+![Root CA Certificate](Screenshots/ROOT%20CA.png)
+
+### Intermediate CA Certificate
+
+![Intermediate CA Certificate](Screenshots/INTERMEDIATE%20CA%20CERTIFICATE.png)
+
+### CSR Generation Interface
+
+![CSR UI](Screenshots/CSR%20UI.png)
+
+### CSR Verification
+
+![CSR Check](Screenshots/CSR%20CHECK.png)
+
+### Certificate Inventory
+
+![Certificates UI](Screenshots/CERTIFICATES%20UI.png)
+
+### Leaf Certificates
+
+![Leaf Certificate Server](<Screenshots/LEAF%20CERTIFICATE%20(SERVER).png>)
+
+![Leaf Certificate Client](<Screenshots/LEAF%20CERTIFICATE%20(CLIENT).png>)
+
+### Certificate Verification
+
+![Verify UI](Screenshots/VERIFY%20UI.png)
+
+![Verify Chain](Screenshots/VERIFY%20CHAIN.png)
+
+### Certificate Revocation
+
+![Revoke Test](Screenshots/REVOKE%20TEST.png)
+
+### Certificate Revocation List (CRL)
+
+![CRL Revoked Certificates](<Screenshots/CRL%20(REVOKED%20CERTIFICATES%20LIST).png>)
 
 ## Troubleshooting
 
-- If OpenSSL reports a missing database file, make sure the `index.txt`, `serial`, and `crlnumber` files exist in both CA folders.
-- If verification fails, confirm the chain bundle contains both the Root CA certificate and the Intermediate CA certificate.
-- If a revoked certificate still verifies, regenerate the CRL and rerun verification with CRL checking enabled.
-- On Windows, `chmod 600` is approximated with Python file permission calls; use NTFS ACLs for stronger private-key protection if required.
+**Missing database files:** Ensure `index.txt`, `serial`, and `crlnumber` files exist in both CA folders.
 
-## Author
+**Verification failures:** Confirm the chain bundle contains both the Root CA and Intermediate CA certificates.
 
-- Copilot-assisted PKI lab implementation
+**Revoked certificates still verify:** Regenerate the CRL and rerun verification with CRL checking enabled.
+
+**Private key permissions on Windows:** Use NTFS ACLs for stronger private-key protection; file permission calls provide basic approximation.
+
+**Port already in use:** If port 5000 is occupied, modify the `app.py` Flask configuration to use a different port.
+
+**Certificate chain issues:** Verify that the CA certificates are in the correct order and that all extensions are properly configured in the OpenSSL config files.
